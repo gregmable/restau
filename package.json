@@ -1,0 +1,10 @@
+{
+  "name": "honolulu-restaurant-web-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local web app for asking Honolulu restaurant questions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

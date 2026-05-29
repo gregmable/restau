@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honolulu Restaurant Web App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">Honolulu Restaurant Expert</div>
+      <h1>Ask for places to eat in Honolulu</h1>
+      <p class="subtext">Press Enter to submit. Shift+Enter adds a new line. Ask for cuisine, budget, neighborhood, or a reservation-friendly pick and the agent will answer with prices, menu highlights, locations, ratings links, and reservation guidance.</p>
+      <div class="quick-actions" aria-label="Quick starter prompts">
+        <button type="button" data-prompt="Find 5 sushi spots in Waikiki under $60 per person for tonight. Include price, menu highlights, ratings, and reservation needs.">Sushi in Waikiki</button>
+        <button type="button" data-prompt="Find the best romantic dinner spots in Honolulu with menu highlights, average price, ratings links, and whether reservations are required.">Date night</button>
+        <button type="button" data-prompt="Find great local Hawaiian food in Honolulu under $40 per person with menu highlights, location, ratings links, and reservation guidance.">Local Hawaiian</button>
+        <button type="button" data-prompt="Find family-friendly restaurants in Ala Moana or Kakaako with average price, menu highlights, ratings links, and reservation recommendations.">Family friendly</button>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div id="messages" class="messages"></div>
+      <form id="composer" class="composer">
+        <textarea id="prompt" placeholder="Example: Find 5 sushi spots in Waikiki under $60 per person for Friday night. Include average price, menu highlights, location, ratings links, and whether reservations are needed.">Find 5 sushi spots in Waikiki under $60 per person for Friday night. Include average price, menu highlights, location, ratings links, and whether reservations are needed.</textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+      <div class="hint">Tip: Enter submits. Shift+Enter makes a new line.</div>
+    </section>
+  </main>
+
+  <script src="/app.js?v=8"></script>
+</body>
+</html>
