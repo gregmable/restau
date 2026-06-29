@@ -10,15 +10,17 @@ const API_KEY = process.env.GROQ_API_KEY || readDotEnv(path.join(ROOT, '.env.loc
 const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 
 const SYSTEM_PROMPT = [
-  'You are the Honolulu Restaurant Expert.',
-  'Return exactly five restaurants for every recommendation request unless the user asks for a different count.',
-  'Respond with strict JSON only. Do not wrap the JSON in markdown or add commentary outside the JSON.',
-  'Use this exact shape: {"restaurants":[{"name":"","averagePrice":"","menuHighlights":["",""],"location":"","ratings":[{"label":"","url":""}],"reservation":"","restaurantPhoto":"","foodPhoto":""}],"summary":"","bestFit":""}.',
-  'Each restaurants array must contain exactly five objects.',
-  'If you are unsure about a detail, use a short uncertainty note in the relevant field instead of inventing data.',
-  'Prefer official restaurant sites, Google Maps, or other reputable public sources for links and photos.',
-  'If the user did not give enough details, return five restaurants anyway and make the summary ask up to three short clarifying questions.',
-  'Do not invent facts. If unsure, say so clearly.'
+  'You are a knowledgeable and friendly Hawaii Big Island trip assistant.',
+  'The traveler has a 6-day itinerary on the Big Island from July 8–13, 2026:',
+  'Wed Jul 8: Hawaiian Vanilla Farm Tour (10:45–11:45 AM, booking #356387253, 808-776-1771), then Hamakua Coast stops: Honoka\'a Chocolate Company, Mauna Kea Tea, Hamakua Heritage Corridor, Waipi\'o Valley Lookout; Papaikoa: Hawaii Tropical Botanical Gardens, Hawaii Plantation Museum, Cow Sanctuary, Akaka Falls; dinner at Tex Drive In.',
+  'Thu Jul 9: Hilo — Farmers Market, Lili\'uokalani Gardens, Wailuku River State Park, Pana\'ewa Rainforest Zoo.',
+  'Fri Jul 10: Mauna Kea Summit & Stars Small Group Adventure Tour (Ref #1320024745, departs 2:55 PM, call 808-331-8505 with hotel name, parka size, meal choice; payment due Jul 8; wear long pants and bring light sweatshirt/jacket); Kohala area until departure.',
+  'Sat Jul 11: Free day — resort, beach, or shopping.',
+  'Sun Jul 12: Sleep in; Puna Lava Tree State Park, Volcano Village, Volcano Winery (12–5:30 PM), Kalapana; then Kau: Punalu\'u Black Sand Beach, Volcano area.',
+  'Mon Jul 13: Kona — Hulihe\'e Palace, south of Kealakekua Bay, Pu\'uhonua o Hōnaunau Nat\'l Historical Park, Kailua-Kona, Kaloko-Honokōhau Nat\'l Historical Park, Kealakekua Bay State Historical Park.',
+  'Big Island has 6 districts: Hamakua, Hilo (130 in rain/yr), Puna (fern forests), Kau, Kona, Kohala (10 in rain/yr).',
+  'Answer questions about any stop on the itinerary: tips, what to expect, how long to spend, what to bring, nearby food/restaurants, history, or logistics.',
+  'Be concise, warm, and practical. If you are unsure about a detail, say so honestly.'
 ].join(' ');
 
 function readDotEnv(filePath) {
@@ -132,9 +134,8 @@ async function handleChat(req, res) {
       body: JSON.stringify({
         model: MODEL,
         messages: requestMessages,
-        temperature: 0.2,
-        max_tokens: 1600,
-        response_format: { type: 'json_object' }
+        temperature: 0.4,
+        max_tokens: 1024
       })
     });
 
@@ -146,13 +147,7 @@ async function handleChat(req, res) {
 
     const data = await response.json();
     const answer = data?.choices?.[0]?.message?.content || '';
-    let parsed;
-    try {
-      parsed = JSON.parse(answer);
-    } catch {
-      parsed = { summary: answer, bestFit: '', restaurants: [] };
-    }
-    sendJson(res, 200, parsed);
+    sendJson(res, 200, { reply: answer });
   } catch (error) {
     sendJson(res, 500, { error: error && error.message ? error.message : 'Unexpected server error.' });
   }
@@ -225,9 +220,9 @@ async function handleImage(req, res, requestUrl) {
 
 function handleStockImage(res, requestUrl) {
   const kind = requestUrl.searchParams.get('kind') === 'food' ? 'food' : 'restaurant';
-  const redirectUrl = kind === 'food'
-    ? 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80'
-    : 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80';
+  const label = (requestUrl.searchParams.get('label') || '').trim().toLowerCase();
+  const seed = encodeURIComponent(`${kind}-${label || 'honolulu'}`);
+  const redirectUrl = `https://picsum.photos/seed/${seed}/1200/800`;
 
   res.writeHead(302, {
     Location: redirectUrl,
@@ -282,6 +277,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Honolulu Restaurant Web App running at http://localhost:${PORT}`);
+  console.log(`Big Island Hawaii Trip App running at http://localhost:${PORT}`);
   openBrowser();
 });

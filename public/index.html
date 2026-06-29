@@ -3,33 +3,278 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Honolulu Restaurant Web App</title>
+  <title>Big Island Hawaii Trip — July 2026</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow">Honolulu Restaurant Expert</div>
-      <h1>Ask for places to eat in Honolulu</h1>
-      <p class="subtext">Press Enter to submit. Shift+Enter adds a new line. Ask for cuisine, budget, neighborhood, or a reservation-friendly pick and the agent will answer with prices, menu highlights, locations, ratings links, and reservation guidance.</p>
-      <div class="quick-actions" aria-label="Quick starter prompts">
-        <button type="button" data-prompt="Find 5 sushi spots in Waikiki under $60 per person for tonight. Include price, menu highlights, ratings, and reservation needs.">Sushi in Waikiki</button>
-        <button type="button" data-prompt="Find the best romantic dinner spots in Honolulu with menu highlights, average price, ratings links, and whether reservations are required.">Date night</button>
-        <button type="button" data-prompt="Find great local Hawaiian food in Honolulu under $40 per person with menu highlights, location, ratings links, and reservation guidance.">Local Hawaiian</button>
-        <button type="button" data-prompt="Find family-friendly restaurants in Ala Moana or Kakaako with average price, menu highlights, ratings links, and reservation recommendations.">Family friendly</button>
-      </div>
-    </section>
 
-    <section class="chat-panel">
-      <div id="messages" class="messages"></div>
-      <form id="composer" class="composer">
-        <textarea id="prompt" placeholder="Example: Find 5 sushi spots in Waikiki under $60 per person for Friday night. Include average price, menu highlights, location, ratings links, and whether reservations are needed.">Find 5 sushi spots in Waikiki under $60 per person for Friday night. Include average price, menu highlights, location, ratings links, and whether reservations are needed.</textarea>
-        <button id="send" type="submit">Send</button>
-      </form>
-      <div class="hint">Tip: Enter submits. Shift+Enter makes a new line.</div>
-    </section>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__brand">
+        <span class="site-header__wave">🌊</span>
+        <div>
+          <h1 class="site-header__title">Big Island Hawaii</h1>
+          <p class="site-header__sub">July 8 – 13, 2026</p>
+        </div>
+      </div>
+      <nav class="day-nav" aria-label="Jump to day">
+        <a href="#day-wed">Wed 8</a>
+        <a href="#day-thu">Thu 9</a>
+        <a href="#day-fri">Fri 10</a>
+        <a href="#day-sat">Sat 11</a>
+        <a href="#day-sun">Sun 12</a>
+        <a href="#day-mon">Mon 13</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Itinerary column -->
+    <div class="itinerary">
+
+      <!-- Wednesday July 8 -->
+      <article class="day-card" id="day-wed">
+        <header class="day-card__header day-card__header--green">
+          <span class="day-card__badge">Day 1</span>
+          <h2 class="day-card__title">Wednesday, July 8</h2>
+          <p class="day-card__region">Hamakua Coast</p>
+        </header>
+        <div class="day-card__body">
+
+          <div class="event event--highlight">
+            <span class="event__icon">🌿</span>
+            <div class="event__content">
+              <strong class="event__name">Hawaiian Vanilla Farm Tour</strong>
+              <span class="event__time">10:45 AM – 11:45 AM</span>
+              <div class="event__meta">
+                <span class="badge badge--book">Booking #356387253</span>
+                <a href="tel:8087761771" class="badge badge--phone">📞 808-776-1771</a>
+              </div>
+              <p class="event__note">Pick up Umbrella's</p>
+            </div>
+          </div>
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">Hamakua Coast Stops</h3>
+            <ul class="stop-list">
+              <li>Honoka'a Chocolate Company</li>
+              <li>Mauna Kea Tea</li>
+              <li>Hamakua Heritage Corridor</li>
+              <li>Waipi'o Valley Lookout</li>
+            </ul>
+          </div>
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">Papaikoa Area</h3>
+            <ul class="stop-list">
+              <li>Hawaii Tropical Botanical Gardens</li>
+              <li>Hawaii Plantation Museum</li>
+              <li>Cow Sanctuary</li>
+              <li>Akaka Falls</li>
+            </ul>
+          </div>
+
+          <div class="event event--food">
+            <span class="event__icon">🍩</span>
+            <div class="event__content">
+              <strong class="event__name">TEX DRIVE IN</strong>
+              <span class="event__tag">Dinner stop</span>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Thursday July 9 -->
+      <article class="day-card" id="day-thu">
+        <header class="day-card__header day-card__header--blue">
+          <span class="day-card__badge">Day 2</span>
+          <h2 class="day-card__title">Thursday, July 9</h2>
+          <p class="day-card__region">Hilo</p>
+        </header>
+        <div class="day-card__body">
+          <div class="stop-group">
+            <h3 class="stop-group__label">Hilo Highlights</h3>
+            <ul class="stop-list">
+              <li>Farmers Market</li>
+              <li>Lili'uokalani Gardens</li>
+              <li>Wailuku River State Park</li>
+              <li>Pana'ewa Rainforest Zoo</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Friday July 10 -->
+      <article class="day-card" id="day-fri">
+        <header class="day-card__header day-card__header--purple">
+          <span class="day-card__badge">Day 3</span>
+          <h2 class="day-card__title">Friday, July 10</h2>
+          <p class="day-card__region">Mauna Kea Summit</p>
+        </header>
+        <div class="day-card__body">
+
+          <div class="event event--highlight">
+            <span class="event__icon">🔭</span>
+            <div class="event__content">
+              <strong class="event__name">Mauna Kea Summit &amp; Stars Tour</strong>
+              <span class="event__tag">Small Group Adventure</span>
+              <div class="event__meta">
+                <span class="badge badge--book">Ref. #1320024745</span>
+                <a href="tel:8083318505" class="badge badge--phone">📞 808-331-8505</a>
+              </div>
+              <p class="event__note">Departs <strong>2:55 PM</strong> · Kohala until departure</p>
+            </div>
+          </div>
+
+          <div class="alert alert--warn">
+            <strong>⚠️ Before the tour — call 808-331-8505 with:</strong>
+            <ul>
+              <li>Hotel name</li>
+              <li>Parka size</li>
+              <li>Meal preference</li>
+            </ul>
+            <p>Payment due <strong>July 8</strong> · Wear long pants, bring light sweatshirt or jacket</p>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Saturday July 11 -->
+      <article class="day-card" id="day-sat">
+        <header class="day-card__header day-card__header--orange">
+          <span class="day-card__badge">Day 4</span>
+          <h2 class="day-card__title">Saturday, July 11</h2>
+          <p class="day-card__region">Free Day</p>
+        </header>
+        <div class="day-card__body">
+          <div class="free-day">
+            <span>🏖️</span>
+            <span>🛍️</span>
+            <p>Resort &nbsp;|&nbsp; Beach &nbsp;|&nbsp; Shopping Day</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sunday July 12 -->
+      <article class="day-card" id="day-sun">
+        <header class="day-card__header day-card__header--red">
+          <span class="day-card__badge">Day 5</span>
+          <h2 class="day-card__title">Sunday, July 12</h2>
+          <p class="day-card__region">Puna &amp; Kau Districts</p>
+        </header>
+        <div class="day-card__body">
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">Puna District</h3>
+            <ul class="stop-list">
+              <li>Sleep in 😴</li>
+              <li>Puna Lava Tree State Park</li>
+              <li>Volcano Village</li>
+              <li>Volcano Winery <span class="time-note">12:00 – 5:30 PM</span></li>
+              <li>Kalapana</li>
+            </ul>
+          </div>
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">Kau District</h3>
+            <ul class="stop-list">
+              <li>Punalu'u Black Sand Beach</li>
+              <li>Volcano (Hawaii Volcanoes National Park area)</li>
+            </ul>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Monday July 13 -->
+      <article class="day-card" id="day-mon">
+        <header class="day-card__header day-card__header--teal">
+          <span class="day-card__badge">Day 6</span>
+          <h2 class="day-card__title">Monday, July 13</h2>
+          <p class="day-card__region">Kona District</p>
+        </header>
+        <div class="day-card__body">
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">South Kona</h3>
+            <ul class="stop-list">
+              <li>Hulihe'e Palace</li>
+              <li>South of Kealakekua Bay</li>
+              <li>Pu'uhonua o Hōnaunau Nat'l Historical Park</li>
+            </ul>
+          </div>
+
+          <div class="stop-group">
+            <h3 class="stop-group__label">Kailua-Kona</h3>
+            <ul class="stop-list">
+              <li>Kaloko-Honokōhau Nat'l Historical Park</li>
+              <li>Kealakekua Bay State Historical Park</li>
+            </ul>
+          </div>
+
+        </div>
+      </article>
+
+    </div><!-- /itinerary -->
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <section class="sidebar-card">
+        <h2 class="sidebar-card__title">🗺️ Big Island Districts</h2>
+        <ul class="district-list">
+          <li><strong>Hamakua</strong></li>
+          <li><strong>Hilo</strong> <span class="district-note">130 in. rain/yr</span></li>
+          <li><strong>Puna</strong> <span class="district-note">fern forests</span></li>
+          <li><strong>Kau</strong></li>
+          <li><strong>Kona</strong></li>
+          <li><strong>Kohala</strong> <span class="district-note">10 in. rain/yr</span></li>
+        </ul>
+      </section>
+
+      <section class="sidebar-card">
+        <h2 class="sidebar-card__title">📋 Trip at a Glance</h2>
+        <table class="glance-table">
+          <tr><td>Wed Jul 8</td><td>Vanilla Farm + Hamakua</td></tr>
+          <tr><td>Thu Jul 9</td><td>Hilo</td></tr>
+          <tr><td>Fri Jul 10</td><td>Mauna Kea Stars</td></tr>
+          <tr><td>Sat Jul 11</td><td>Beach &amp; Shopping</td></tr>
+          <tr><td>Sun Jul 12</td><td>Puna &amp; Kau</td></tr>
+          <tr><td>Mon Jul 13</td><td>Kona</td></tr>
+        </table>
+      </section>
+
+      <section class="sidebar-card sidebar-card--warn">
+        <h2 class="sidebar-card__title">⚡ Action Items</h2>
+        <ul class="action-list">
+          <li>Pay Mauna Kea tour by <strong>Jul 8</strong></li>
+          <li>Call <a href="tel:8083318505">808-331-8505</a> with hotel name, parka size &amp; meal</li>
+          <li>Vanilla Farm: <a href="tel:8087761771">808-776-1771</a> · Booking #356387253</li>
+        </ul>
+      </section>
+
+      <section class="sidebar-card chat-card">
+        <h2 class="sidebar-card__title">🤙 Trip Assistant</h2>
+        <p class="chat-card__hint">Ask anything about the itinerary or Big Island.</p>
+        <div class="quick-actions">
+          <button type="button" data-prompt="What should I pack for the Mauna Kea Summit and Stars tour on July 10?">Mauna Kea packing</button>
+          <button type="button" data-prompt="Suggest dinner spots near Hilo for Thursday July 9.">Hilo dinner</button>
+          <button type="button" data-prompt="What can I do and see at Punalu'u Black Sand Beach?">Black Sand Beach</button>
+          <button type="button" data-prompt="Give me tips for visiting Pu'uhonua o Honaunau National Historical Park in Kona.">Honaunau tips</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="composer" class="composer">
+          <textarea id="prompt" rows="2" placeholder="Ask about stops, packing tips, food…"></textarea>
+          <button id="send" type="submit">Send</button>
+        </form>
+      </section>
+
+    </aside>
+
   </main>
 
-  <script src="/app.js?v=8"></script>
+  <script src="/app.js?v=11"></script>
 </body>
 </html>
